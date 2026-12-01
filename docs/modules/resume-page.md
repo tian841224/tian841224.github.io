@@ -31,8 +31,8 @@ covers:
 ## Invariants and gotchas
 
 - 手機版與窄螢幕斷點使用 `@media screen`：A4 可列印寬度小於 720px，否則列印會套用手機版面。
-- `.side` 同時是側欄與流程圖輔助節點的 class；只針對側欄的樣式用 `aside.side`，舊寫法 `.side`（`css/dark-sidebar.css` 的螢幕樣式）不沿用。
-- 流程圖節點外框應只套在直接子層（目標寫法 `.pipe > li.group > span`）。現有的 `.pipe > li.group span`、`.pipe > li.duo span`（`css/dark-sidebar.css`）尚未改寫，螢幕版節點內的語言 span 仍會出現外框，目前只有 `@media print` 以覆寫處理；舊寫法不沿用。
+- 流程圖節點外框用子選擇器只套在直接子層（`.pipe > li.group > span`、`.pipe > li.duo > span`），節點內還有語言 span。
+- 流程圖輔助節點的 class 是 `.aux`；`.side` 只代表側欄。
 - `.float-actions` 的水平位置依 `.page` 的最大寬度 1180px 與右欄外距計算，改版面寬度時要一起改。
 - ACTIVITY 是手機版最後一區，底部留白給浮動按鈕；調整區塊順序時一起移動。
 

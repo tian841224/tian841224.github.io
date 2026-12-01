@@ -309,7 +309,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* 橫向管線圖：經驗區塊用，跨滿內容寬度，放在文字下方。
-   .next 表示「這個節點右側接箭頭」；.side 是掛在主線下方的輔助元件（虛線框）。
+   .next 表示「這個節點右側接箭頭」；.aux 是掛在主線下方的輔助元件（虛線框）。
    窄螢幕改為由上往下的單欄，箭頭改指向下。 */
 .pipe {
     flex: 0 0 100%;
@@ -349,14 +349,14 @@ h1, h2, h3, p { margin: 0; }
     border-right: 1.5px solid #4a4b57;
     transform: rotate(45deg);
 }
-.pipe > li.side {
+.pipe > li.aux {
     grid-column: 4;
     grid-row: 2;
     border-style: dashed;
     background: transparent;
 }
-.pipe > li.side.under-1 { grid-column: 1; }
-.pipe > li.side::before {
+.pipe > li.aux.under-1 { grid-column: 1; }
+.pipe > li.aux::before {
     content: '';
     position: absolute;
     left: 50%;
@@ -365,10 +365,10 @@ h1, h2, h3, p { margin: 0; }
     border-left: 1.5px dashed #4a4b57;
 }
 .pipe > li.group { display: grid; gap: 4px; padding: 0; border: 0; background: transparent; }
-.pipe > li.group span { padding: 5px 2px; border: 1px solid var(--text); background: #fff; }
+.pipe > li.group > span { padding: 5px 2px; border: 1px solid var(--text); background: #fff; }
 /* .duo：掛在某節點下方的兩個輔助元件（虛線框）；.under-2 表示掛在第 2 欄。 */
 .pipe > li.duo { display: grid; gap: 4px; padding: 0; border: 0; background: transparent; }
-.pipe > li.duo span { padding: 5px 2px; border: 1px dashed var(--text); background: transparent; }
+.pipe > li.duo > span { padding: 5px 2px; border: 1px dashed var(--text); background: transparent; }
 .pipe > li.duo.under-2 { grid-column: 2; grid-row: 2; }
 .pipe > li.duo::before {
     content: '';
@@ -464,7 +464,7 @@ h1, h2, h3, p { margin: 0; }
 .shots-thumb img { display: block; width: 100%; height: 96px; object-fit: cover; }
 /* 架構圖縮圖：圖的比例接近正方形，完整顯示不裁切 */
 .shots-thumb.fit img { height: 140px; object-fit: contain; background: #fff; }
-.shots-thumb span {
+.shots-thumb > span {
     position: absolute;
     left: 0;
     right: 0;
@@ -636,8 +636,8 @@ h1, h2, h3, p { margin: 0; }
         margin: 5px 0 0 -4px;
         transform: rotate(135deg);
     }
-    .pipe > li.side, .pipe > li.side.under-1 { grid-column: auto; grid-row: auto; }
-    .pipe > li.side::before { content: none; }
+    .pipe > li.aux, .pipe > li.aux.under-1 { grid-column: auto; grid-row: auto; }
+    .pipe > li.aux::before { content: none; }
     .pipe > li.group { gap: 6px; }
     .diff { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .diff-col:not(.after)::after {
@@ -665,9 +665,7 @@ h1, h2, h3, p { margin: 0; }
     .side > section[aria-labelledby="activity-title"], .fold > summary::after { display: none; }
 
     .page { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; min-height: 0; max-width: none; }
-    /* 限定 aside：流程圖的輔助節點也用 .side */
-    aside.side { display: contents; }
-    .pipe > li.side { display: block; }
+    .side { display: contents; }
     .brand { order: 1; display: flex; align-items: center; gap: 16px; color: var(--text); }
     .monogram { width: 72px; height: 72px; margin: 0; }
     .side h1 { font-size: 34px; line-height: 38px; color: var(--accent-ink); }
@@ -694,10 +692,8 @@ h1, h2, h3, p { margin: 0; }
     /* 七節點流程圖要塞進紙寬：縮小間距與字級，長單字允許換行 */
     .pipe { gap: 12px 12px; padding: 10px 6px; font-size: 9.5px; line-height: 13px; overflow-wrap: anywhere; }
     .pipe small { font-size: 9px; }
-    /* 節點內的語言 span 不套用節點外框 */
-    .pipe > li.group span span, .pipe > li.duo span span { padding: 0; border: 0; background: transparent; }
     .pipe > li.next::after { right: -9px; width: 5px; height: 5px; margin-top: -3px; }
-    .pipe > li.side::before, .pipe > li.duo::before { height: 12px; }
+    .pipe > li.aux::before, .pipe > li.duo::before { height: 12px; }
     .diff { gap: 10px 24px; padding: 10px; }
     .diff pre { font-size: 10px; line-height: 14px; white-space: pre-wrap; }
 }
