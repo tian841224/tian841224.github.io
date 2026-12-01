@@ -1,6 +1,20 @@
 (function () {
     'use strict';
 
+    /* 下載 PDF：交給瀏覽器的列印視窗另存 PDF。收合內容列印時不會輸出，
+       所以列印前全部展開、結束後還原；掛在 print 事件上，Ctrl+P 也適用。 */
+    var openedForPrint = [];
+    window.addEventListener('beforeprint', function () {
+        document.querySelectorAll('details.fold:not([open])').forEach(function (fold) {
+            fold.open = true;
+            openedForPrint.push(fold);
+        });
+    });
+    window.addEventListener('afterprint', function () {
+        openedForPrint.splice(0).forEach(function (fold) { fold.open = false; });
+    });
+    document.querySelector('.print-button').addEventListener('click', function () { window.print(); });
+
     /* 截圖：縮圖展開成大圖檢視，可切換上一張與下一張（循環）。 */
     document.querySelectorAll('[data-shots]').forEach(function (root) {
         var thumbs = root.querySelectorAll('.shots-thumb');
