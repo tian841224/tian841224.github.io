@@ -48,7 +48,7 @@
 ## 📬 聯絡方式
 
 - **GitHub**: [@tian841224](https://github.com/tian841224)
-- **Email**: me@tian1224.com
+- **Email**: me@email.tian1224.com
 - **技術部落格**: [HackMD](https://hackmd.io/@tian841224)
 
 ---
