@@ -20,6 +20,6 @@
 
 - GitHub: https://github.com/tian841224
 - HackMD: https://hackmd.io/@tian841224/S1lu8-_41e
-- Email: jacky841224j@gmail.com
+- Email: me@tian1224.com
 
 > Metrics are labelled as Project record or pending source when original reports are not publicly available.
